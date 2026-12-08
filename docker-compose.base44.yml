@@ -1,0 +1,43 @@
+# Development stack for the portfolio.
+# Runs the Vite dev server from the mounted source (no prebuilt image), so edits
+# appear immediately. Dependencies live in a named volume and are synced from
+# the lockfile on every start.
+name: hananeh-portfolio
+
+services:
+  web:
+    image: node:22-alpine
+    working_dir: /workspace
+    command:
+      - sh
+      - -ec
+      - npm install --no-audit --no-fund && exec npm run dev -- --host 0.0.0.0 --port 3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ${BASE44_PROJECT_ROOT}:/workspace
+      - node_modules:/workspace/node_modules
+    environment:
+      - BASE44_PREVIEW_MODE
+      # The preview proxy forwards Host: 3000-<sandbox>.<sandbox domain>.
+      # Vite appends this value to server.allowedHosts; the leading dot allows
+      # any sandbox subdomain, so the entry survives sandbox recreation.
+      - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.${BASE44_SANDBOX_HOST_DOMAIN}
+    labels:
+      base44.project: "Hananeh Portfolio"
+      base44.kind: "web"
+      base44.port: "3000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+    restart: on-failure
+
+volumes:
+  node_modules:
