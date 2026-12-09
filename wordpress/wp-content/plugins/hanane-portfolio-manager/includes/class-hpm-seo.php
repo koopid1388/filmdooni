@@ -98,7 +98,11 @@ class HPM_SEO {
 		if ( is_singular( 'hpm_video' ) ) {
 			return wp_trim_words( wp_strip_all_tags( get_the_excerpt() ), 30 );
 		}
-		return wp_strip_all_tags( (string) hpm_get_setting( 'seo_description', '' ) );
+		$description = (string) hpm_get_setting( 'seo_description', '' );
+		if ( '' === $description ) {
+			$description = (string) hpm_get_setting( 'brand_tagline', '' );
+		}
+		return wp_strip_all_tags( $description );
 	}
 
 	/**
@@ -184,6 +188,15 @@ class HPM_SEO {
 			'provider'    => array( '@id' => $home . '#person' ),
 			'areaServed'  => (string) hpm_get_setting( 'seo_region', 'ایران' ),
 		);
+
+		$locality = (string) hpm_get_setting( 'seo_locality', '' );
+		if ( '' !== $locality ) {
+			$service['address'] = array(
+				'@type'           => 'PostalAddress',
+				'addressLocality' => $locality,
+				'addressRegion'   => (string) hpm_get_setting( 'seo_region', '' ),
+			);
+		}
 
 		$website = array(
 			'@type'      => 'WebSite',

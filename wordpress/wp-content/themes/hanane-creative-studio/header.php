@@ -44,7 +44,7 @@
 		</nav>
 
 		<div class="header-actions">
-			<a class="btn btn--gold btn--sm" href="<?php echo esc_url( (string) hanane_setting( 'hero_cta2_url', '#order' ) ); ?>">
+			<a class="btn btn--gold btn--sm header-cta" href="<?php echo esc_url( (string) hanane_setting( 'hero_cta2_url', '#order' ) ); ?>">
 				<?php echo esc_html( (string) hanane_setting( 'nav_order', 'سفارش پروژه' ) ); ?>
 			</a>
 			<button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="<?php esc_attr_e( 'منو', 'hanane-creative' ); ?>">

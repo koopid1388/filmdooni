@@ -34,7 +34,9 @@ function boot() {
 		return useFallback();
 	}
 
-	const small = window.matchMedia( '(max-width: 1024px)' ).matches;
+	/* The admin "render quality" setting overrides the automatic device check. */
+	const quality = String( config.quality || 'auto' );
+	const small = 'low' === quality ? true : ( 'high' === quality ? false : window.matchMedia( '(max-width: 1024px)' ).matches );
 
 	let renderer;
 	try {
