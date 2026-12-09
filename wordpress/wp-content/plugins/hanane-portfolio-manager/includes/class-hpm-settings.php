@@ -87,7 +87,9 @@ class HPM_Settings {
 
 		$types = array();
 		foreach ( hpm_default_settings() as $key => $value ) {
-			if ( in_array( $key, $image, true ) ) {
+			if ( is_array( $value ) ) {
+				$types[ $key ] = 'rows';
+			} elseif ( in_array( $key, $image, true ) ) {
 				$types[ $key ] = 'image';
 			} elseif ( in_array( $key, $bool, true ) ) {
 				$types[ $key ] = 'bool';

@@ -246,8 +246,8 @@ class HPM_Orders {
 	 */
 	public function column( $column, $post_id ) {
 		$map = array(
-		'hpm_name'  => '_hpm_order_name',
-		'hpm_phone' => '_hpm_order_phone',
+			'hpm_name'  => '_hpm_order_name',
+			'hpm_phone' => '_hpm_order_phone',
 			'hpm_type'  => '_hpm_order_type',
 		);
 		if ( isset( $map[ $column ] ) ) {
@@ -286,7 +286,7 @@ class HPM_Orders {
 		);
 
 		echo '<table class="widefat striped" style="margin-bottom:12px"><tbody>';
-		foreach ( $map as $label => $meta ) {
+		foreach ( $fields as $label => $meta ) {
 			$value = (string) get_post_meta( $post->ID, $meta, true );
 			echo '<tr><th style="width:150px">' . esc_html( $label ) . '</th><td>' . esc_html( $value ? $value : '—' ) . '</td></tr>';
 		}

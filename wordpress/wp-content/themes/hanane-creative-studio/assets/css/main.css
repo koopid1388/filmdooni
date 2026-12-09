@@ -83,6 +83,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero__fallback{position:absolute;inset:0;display:none;background:radial-gradient(120% 100% at 50% 10%,#3A332A,#14130F 70%)}
 .hero__fallback img{width:100%;height:100%;object-fit:cover;opacity:.85}
 .hero--static .hero__fallback,.hero--no-webgl .hero__fallback{display:block}
+.hero.is-fallback{height:auto}
+.hero.is-fallback .hero__stage{position:relative;height:100svh;min-height:100svh}
+.hero.is-fallback .hero__content{opacity:1;transform:none}
+.hero.is-fallback .hero__hint,.hero.is-fallback .hero__tip{display:none}
 .hero__veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,15,.55) 0%,rgba(20,19,15,.05) 35%,rgba(20,19,15,.82) 100%);pointer-events:none}
 .hero__content{position:absolute;inset-block-end:clamp(48px,10vh,120px);inset-inline-start:0;width:100%;padding-inline:clamp(18px,5vw,72px);max-width:900px;z-index:3}
 .hero__eyebrow{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
@@ -300,6 +304,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 .video-stage iframe,.video-stage video{display:block;width:100%;height:100%;border:0}
 .video-stage--inline{aspect-ratio:16/9;background:#000;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);margin-top:8px}
 
+/* ---------- Project overlay (opened from a 3D board) ---------- */
+.project-modal__body{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,40px);align-items:center;overflow:auto;padding-block:8px}
+.project-modal__media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:70vh;overflow:auto}
+.project-modal__media img{display:block;width:100%;height:auto;border-radius:var(--radius-sm);border:1px solid var(--line)}
+.project-modal__text{max-width:44ch}
+.project-modal__text .single__title{margin:6px 0 12px}
+.project-modal__text .btn{margin-top:18px}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
 /* ---------- Misc ---------- */
 .skip-link{position:absolute;inset-inline-start:-9999px;top:0;background:var(--gold);color:#191712;padding:12px 20px;z-index:300}
 .skip-link:focus{inset-inline-start:12px;top:12px}
@@ -336,9 +349,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 	.grid--cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 	.form__row{grid-template-columns:1fr}
 	.hero__content{padding-inline:20px}
+	.project-modal__body{grid-template-columns:1fr}
+	.project-modal__media{grid-template-columns:1fr 1fr;max-height:34vh}
 }
 @media (max-width:560px){
 	body{font-size:16px}
+	.site-header__inner{gap:12px}
+	.brand__title{display:none}
 	.site-footer__grid{grid-template-columns:1fr}
 	.grid--videos{grid-template-columns:1fr}
 	.section__head{gap:14px}

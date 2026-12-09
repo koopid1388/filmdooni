@@ -25,7 +25,7 @@ $hanane_fallback_url = $hanane_fallback ? (string) hanane_image_url( $hanane_fal
 
 		<div class="hero__content">
 			<p class="hero__eyebrow"><?php echo esc_html( (string) hanane_setting( 'hero_eyebrow', '' ) ); ?></p>
-			<h1 class="hero__title"><?php echo esc_html( (string) hanane_setting( 'hero_title', '' ) ); ?></p>
+			<h1 class="hero__title"><?php echo esc_html( (string) hanane_setting( 'hero_title', '' ) ); ?></h1>
 			<p class="hero__subtitle"><?php echo esc_html( (string) hanane_setting( 'hero_subtitle', '' ) ); ?></p>
 			<div class="hero__actions">
 				<a class="btn btn--primary" href="<?php echo esc_url( (string) hanane_setting( 'hero_cta_url', '#portfolio' ) ); ?>">

@@ -183,7 +183,7 @@ class HPM_Setup {
 	 * Success notice.
 	 */
 	public function notice() {
-		if ( ! isset( $_GET['hpm_setup'] ) ) {
+		if ( ! isset( $_GET['created'] ) ) {
 			return;
 		}
 		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'راه‌اندازی اولیه انجام شد. حالا نمونه‌کارها و تصاویر را اضافه کنید.', 'hanane-portfolio' ) . '</p></div>';

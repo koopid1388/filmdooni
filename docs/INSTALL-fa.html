@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای نصب و راه‌اندازی — استودیو حنانه</title>
+<style>
+  :root{
+    --bg:#14130F;--surface:#1D1A16;--line:#3A342B;--gold:#C8A879;--cream:#F5F0E8;
+    --sand:#D8C8B3;--muted:#A79C8B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--cream);font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;line-height:1.9;font-size:16px}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 22px 80px}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+  .kicker{color:var(--gold);letter-spacing:.2em;font-size:12px;text-transform:uppercase;margin:0 0 8px}
+  h1{font-size:clamp(26px,4vw,40px);line-height:1.3;margin:0 0 12px}
+  h2{font-size:clamp(20px,2.6vw,26px);margin:44px 0 12px;padding-top:14px;border-top:1px solid var(--line);color:var(--cream)}
+  h3{font-size:17px;margin:26px 0 8px;color:var(--gold)}
+  p,li{color:var(--sand)}
+  a{color:var(--gold)}
+  code{background:#2A2620;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em;direction:ltr;display:inline-block}
+  pre{background:#0F0E0C;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;direction:ltr;text-align:left}
+  pre code{background:none;border:0;padding:0}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95em}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:right;vertical-align:top}
+  th{background:var(--surface);color:var(--cream)}
+  .note{background:rgba(200,168,121,.08);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0}
+  .note strong{color:var(--gold)}
+  ol,ul{padding-inline-start:22px}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:0 0 10px}
+  .toc ol{margin:0;padding-inline-start:20px}
+  .toc a{text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted)}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
+  @media print{body{background:#fff;color:#111} .toc{display:none} h2{color:#111} p,li{color:#222}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Hanane Creative Studio</p>
+  <h1>راهنمای نصب و راه‌اندازی — استودیو حنانه</h1>
+  <p>بستهٔ کامل شامل دو بستهٔ مستقل وردپرس و همین راهنماست. این یک پروژهٔ واقعی وردپرس است؛ هیچ بخشی از آن React/Vite نیست.</p>
+</header>
+
+<nav class="toc" aria-label="فهرست">
+  <ol>
+    <li><a href="#files">فایل‌های بسته</a></li>
+    <li><a href="#req">پیش‌نیازها</a></li>
+    <li><a href="#plugin">نصب افزونه</a></li>
+    <li><a href="#theme">نصب قالب</a></li>
+    <li><a href="#setup">راه‌اندازی اولیه</a></li>
+    <li><a href="#settings">تنظیمات سایت</a></li>
+    <li><a href="#projects">افزودن نمونه‌کار</a></li>
+    <li><a href="#videos">افزودن ویدیو</a></li>
+    <li><a href="#orders">فرم سفارش و ایمیل</a></li>
+    <li><a href="#studio">استودیوی سه‌بعدی و حالت جایگزین</a></li>
+    <li><a href="#seo">سئو</a></li>
+    <li><a href="#trouble">عیب‌یابی</a></li>
+    <li><a href="#structure">ساختار بسته</a></li>
+    <li><a href="#checklist">چک‌لیست تحویل</a></li>
+  </ol>
+</nav>
+
+<h2 id="files">۱. فایل‌های بسته</h2>
+<table>
+  <thead><tr><th>فایل</th><th>نوع</th><th>توضیح</th></tr></thead>
+  <tbody>
+    <tr><td><code>hanane-portfolio-manager.zip</code></td><td>افزونه</td><td>نمونه‌کارها، ویدیوها، تنظیمات سایت، فرم سفارش، سئو و فید استودیوی سه‌بعدی</td></tr>
+    <tr><td><code>hanane-creative-studio.zip</code></td><td>قالب</td><td>ظاهر سایت، ورود سینمایی سه‌بعدی، همهٔ بخش‌ها و صفحه‌های داخلی</td></tr>
+    <tr><td><code>INSTALL-fa.md</code> / <code>INSTALL-fa.html</code></td><td>راهنما</td><td>همین فایل</td></tr>
+  </tbody>
+</table>
+
+<h2 id="req">۲. پیش‌نیازها</h2>
+<ul>
+  <li>وردپرس ۶٫۰ یا بالاتر (پیشنهادی: ۶٫۴ به بالا)</li>
+  <li>PHP نسخهٔ ۷٫۴ یا بالاتر (پیشنهادی: ۸٫۱ به بالا)</li>
+  <li>افزونهٔ اضافی لازم نیست؛ Three.js و فونت‌ها داخل قالب هستند و از CDN بارگذاری نمی‌شوند.</li>
+  <li>دسترسی مدیر (Administrator) به پیشخوان وردپرس.</li>
+  <li>برای فرم سفارش، ارسال ایمیل از هاست باید فعال باشد (یا از افزونهٔ SMTP استفاده کنید).</li>
+</ul>
+
+<h2 id="plugin">۳. نصب افزونه</h2>
+<ol>
+  <li>وارد پیشخوان وردپرس شوید.</li>
+  <li>به <strong>افزونه‌ها → افزودن افزونهٔ جدید → بارگذاری افزونه</strong> بروید.</li>
+  <li>فایل <code>hanane-portfolio-manager.zip</code> را انتخاب و <strong>اکنون نصب کن</strong> را بزنید.</li>
+  <li>پس از نصب، <strong>فعال‌سازی</strong> را بزنید.</li>
+</ol>
+<p>پس از فعال‌سازی، منوی <strong>«استودیو حنانه»</strong> در پیشخوان ظاهر می‌شود و این موارد ساخته می‌شوند:</p>
+<ul>
+  <li><strong>نمونه‌کارها</strong> (<code>hpm_project</code>)</li>
+  <li><strong>ویدیوها</strong> (<code>hpm_video</code>)</li>
+  <li>دستهٔ مشترک <strong>دسته‌بندی‌ها</strong> (<code>hpm_category</code>)</li>
+  <li>صندوق <strong>درخواست‌های سفارش</strong> (<code>hpm_order</code>)</li>
+</ul>
+
+<h2 id="theme">۴. نصب قالب</h2>
+<ol>
+  <li>به <strong>نمایش → پوسته‌ها → افزودن پوستهٔ جدید → بارگذاری پوسته</strong> بروید.</li>
+  <li>فایل <code>hanane-creative-studio.zip</code> را انتخاب و نصب کنید.</li>
+  <li><strong>فعال‌سازی</strong> را بزنید.</li>
+</ol>
+<div class="note"><strong>ترتیب نصب مهم نیست؛</strong> قالب حتی بدون افزونه هم با متن‌های پیش‌فرض نمایش داده می‌شود، اما نمونه‌کارها، فرم سفارش و استودیوی سه‌بعدی فقط با افزونهٔ فعال کار می‌کنند.</div>
+
+<h2 id="setup">۵. راه‌اندازی اولیه (یک‌کلیکی)</h2>
+<p>به <strong>استودیو حنانه → راه‌اندازی اولیه</strong> بروید و <strong>«اجرای راه‌اندازی»</strong> را بزنید. این مرحله:</p>
+<ul>
+  <li>برگهٔ <strong>خانه</strong> را می‌سازد و آن را به‌عنوان صفحهٔ نخست تنظیم می‌کند؛</li>
+  <li>منوی اصلی را می‌سازد و به جایگاه «منوی اصلی» قالب وصل می‌کند؛</li>
+  <li>دسته‌بندی‌های پیشنهادی نمونه‌کار را می‌سازد؛</li>
+  <li>ساختار پیوندهای یکتا را روی <code>/%postname%/</code> تنظیم می‌کند.</li>
+</ul>
+<p>اجرای دوبارهٔ این مرحله چیزی را پاک نمی‌کند و فقط موارد ناقص را می‌سازد.</p>
+
+<h2 id="settings">۶. تنظیمات سایت</h2>
+<p>همهٔ متن‌ها و تصاویر سایت از منوی <strong>استودیو حنانه</strong> قابل ویرایش‌اند.</p>
+
+<h3>۶٫۱ هویت و برند</h3>
+<p>نام طراح، عنوان حرفه‌ای، شعار، لوگو (روشن/تیره)، فاوآیکون، تصویر اشتراک‌گذاری، <strong>تصویر جایگزین استودیو</strong> (برای موبایل و مرورگرهای بدون WebGL)، متن‌های ورود و دکمه‌ها.</p>
+
+<h3>۶٫۲ استودیوی سه‌بعدی</h3>
+<ul>
+  <li><strong>کیفیت رندر:</strong> «خودکار» (پیشنهادی)، «بالا» یا «سبک برای موبایل».</li>
+  <li>برچسب دکمه‌های «کاوش آزاد»، «بازنشانی دید» و «بازگشت به ورود».</li>
+  <li>راهنمای کنترل‌ها و کلید روشن/خاموش نمایش استودیو در صفحهٔ اصلی.</li>
+</ul>
+<div class="note">اگر «نمایش استودیوی سه‌بعدی» خاموش شود، صفحهٔ اصلی با تصویر جایگزین و بدون اسکرول طولانی نمایش داده می‌شود.</div>
+
+<h3>۶٫۳ متن‌های سایت</h3>
+<p>عنوان و توضیح بخش‌های «نمونه‌کارها»، «خدمات»، «ویدیوها»، «درباره» و «فوتر»، برچسب‌های منو و تعداد آیتم‌های هر بخش.</p>
+<p><strong>خدمات</strong> یک فهرست تکرارشدنی است: هر ردیف یک عنوان، یک توضیح کوتاه و یک تصویر اختیاری دارد. با دکمه‌های «بالا/پایین» ترتیب نمایش را تغییر دهید.</p>
+
+<h3>۶٫۴ شبکه‌های اجتماعی</h3>
+<p>هر شبکه (اینستاگرام، تلگرام، واتس‌اپ، لینکدین، بیهنس، پینترست، یوتیوب، لینک دیگر) با آدرس. ردیفی که آدرسش خالی باشد در سایت نمایش داده نمی‌شود.</p>
+
+<h3>۶٫۵ سفارش و تماس</h3>
+<p>عنوان و توضیح بخش سفارش، <strong>فهرست نوع پروژه‌ها</strong> (هر خط یک گزینهٔ فرم)، پیام موفقیت و خطا، یادداشت حریم خصوصی، ایمیل دریافت اعلان، روشن/خاموش کردن ایمیل اعلان و <strong>بارگذاری فایل مرجع</strong>، ایمیل/تلفن/تلگرام تماس.</p>
+
+<h3>۶٫۶ سئو</h3>
+<p>فعال‌سازی متادیتا، عنوان شغلی، شهر و منطقه، و توضیح پیش‌فرض سایت. اگر Yoast، Rank Math، SEOPress یا AIOSEO فعال باشد، خروجی سئوی افزونه خودکار خاموش می‌شود تا داده تکراری تولید نشود.</p>
+
+<h2 id="projects">۷. افزودن نمونه‌کار</h2>
+<p><strong>نمونه‌کارها → افزودن نمونه‌کار جدید</strong></p>
+<ol>
+  <li><strong>عنوان</strong> و <strong>توضیح کامل</strong> را وارد کنید.</li>
+  <li><strong>تصویر اصلی (شاخص)</strong> را انتخاب کنید؛ همان تصویر روی تابلو در استودیوی سه‌بعدی و روی کارت نمونه‌کار استفاده می‌شود.</li>
+  <li>در کادر <strong>«جزئیات نمونه‌کار»</strong>: خلاصهٔ کوتاه، کارفرما، سال و جزئیات.</li>
+  <li>در کادر <strong>«تصاویر گالری»</strong> تصاویر اضافه را انتخاب کنید.</li>
+  <li>در کادر <strong>«نمایش در استودیوی سه‌بعدی»</strong>: دیوار نمایش (چپ/راست)، سبک قاب (نور پشتی، قاب فلزی، شناور)، ترتیب نمایش، تیک نمایش در استودیو و تیک پروژهٔ ویژه.</li>
+  <li>یک <strong>دسته</strong> انتخاب کنید.</li>
+</ol>
+<div class="note">در هر دیوار حداکثر ۳ تابلو در صحنهٔ سه‌بعدی نمایش داده می‌شود (۶ تابلو در کل)؛ بقیهٔ نمونه‌کارها در بخش «نمونه‌کارها» و آرشیو دیده می‌شوند.</div>
+
+<h2 id="videos">۸. افزودن ویدیو</h2>
+<p><strong>ویدیوها → افزودن ویدیو</strong></p>
+<ol>
+  <li>عنوان و توضیح را وارد کنید.</li>
+  <li>در کادر <strong>«منبع ویدیو»</strong> یکی را انتخاب کنید: YouTube، Vimeo یا فایل آپلودشده.</li>
+  <li><strong>کاور ویدیو</strong> را انتخاب کنید (اگر خالی بماند، تصویر شاخص استفاده می‌شود).</li>
+  <li><strong>خلاصه</strong> و <strong>ترتیب نمایش</strong> را وارد کنید.</li>
+</ol>
+<p>پخش ویدیو در یک پنجرهٔ تئاتر روی همان صفحه انجام می‌شود (بدون ترک سایت).</p>
+
+<h2 id="orders">۹. فرم سفارش و ایمیل</h2>
+<p>فرم در بخش «سفارش پروژه» صفحهٔ اصلی است. مسیر پردازش:</p>
+<ol>
+  <li>اعتبارسنجی nonce و فیلدها (نام حداقل ۳ نویسه، تلفن حداقل ۸ رقم، نوع پروژه از فهرست، توضیح حداقل ۱۰ نویسه).</li>
+  <li>تلهٔ هرزنامه (فیلد مخفی <code>hpm_website</code>) — پر شدن آن یعنی ربات.</li>
+  <li>بارگذاری فایل مرجع اختیاری: فقط <code>jpg, jpeg, png, webp, gif, pdf</code> و تا حجم تعیین‌شده (پیش‌فرض ۸ مگابایت).</li>
+  <li>ذخیرهٔ درخواست در <strong>درخواست‌های سفارش</strong> و ارسال ایمیل به مدیر (در صورت فعال بودن).</li>
+</ol>
+<p>در صفحهٔ <strong>درخواست‌های سفارش</strong> می‌توانید وضعیت (جدید، تماس گرفته شد، در حال انجام، انجام شد، بایگانی) و یادداشت داخلی ثبت کنید و با دکمهٔ <strong>دریافت CSV</strong> همهٔ درخواست‌ها را برای اکسل بگیرید.</p>
+<div class="note"><strong>نکتهٔ امنیتی:</strong> فایل بارگذاری‌شده در پوشهٔ <code>uploads</code> وردپرس ذخیره می‌شود و آدرس آن عمومی است. برای فایل‌های محرمانه از یک افزونهٔ فایل خصوصی استفاده کنید.</div>
+
+<h2 id="studio">۱۰. استودیوی سه‌بعدی و حالت جایگزین</h2>
+<ul>
+  <li>ورود سینمایی با اسکرول: دوربین از بیرون استودیو وارد راهرو می‌شود و درها باز می‌شوند.</li>
+  <li>پس از رسیدن به انتهای مسیر، نوار ابزار ظاهر می‌شود: <strong>کاوش آزاد</strong> (چرخش با درگ، بزرگ‌نمایی با اسکرول/پینچ، کلیک روی تابلو برای باز کردن پروژه)، <strong>بازنشانی دید</strong> و <strong>بازگشت به ورود</strong>.</li>
+  <li><strong>حالت جایگزین</strong> در این موارد فعال می‌شود: عرض صفحه ≤ ۶۴۰ پیکسل، تنظیم <code>prefers-reduced-motion</code>، یا نبود WebGL. در این حالت تصویر «جایگزین استودیو» با متن کامل نمایش داده می‌شود و هیچ اسکرول طولانی یا رندر سنگینی اجرا نمی‌شود.</li>
+  <li>فید تابلوها از مسیر <code>/wp-json/hanane/v1/studio</code> خوانده می‌شود؛ اگر فید خالی باشد استودیو بدون تابلو ولی سالم نمایش داده می‌شود.</li>
+</ul>
+
+<h2 id="seo">۱۱. سئو</h2>
+<ul>
+  <li>عنوان صفحه با قابلیت <code>title-tag</code> وردپرس ساخته می‌شود.</li>
+  <li>متادیتای افزونه: <code>description</code>، <code>canonical</code>، <code>og:*</code>، <code>twitter:*</code> و JSON-LD شامل Person، ProfessionalService، WebSite، WebPage، CreativeWork و BreadcrumbList.</li>
+  <li>برای هر نمونه‌کار، «خلاصهٔ کوتاه» به‌عنوان توضیح متا استفاده می‌شود؛ پس یک جملهٔ معنادار بنویسید.</li>
+  <li>تصویر شاخص پروژه به‌صورت خودکار تصویر Open Graph همان صفحه می‌شود.</li>
+</ul>
+
+<h2 id="trouble">۱۲. عیب‌یابی</h2>
+<table>
+  <thead><tr><th>نشانه</th><th>علت احتمالی</th><th>راه‌حل</th></tr></thead>
+  <tbody>
+    <tr><td>بخش نمونه‌کارها خالی است</td><td>هیچ پروژه‌ای منتشر نشده</td><td>نمونه‌کار اضافه کنید یا وضعیت آن را «انتشار» کنید</td></tr>
+    <tr><td>تابلوهای سه‌بعدی خالی‌اند</td><td>تیک «نمایش در استودیوی سه‌بعدی» خاموش است یا تصویر شاخص ندارد</td><td>تیک را بزنید و تصویر شاخص انتخاب کنید</td></tr>
+    <tr><td>استودیو در موبایل دیده نمی‌شود</td><td>حالت جایگزین برای صفحه‌های کوچک فعال است</td><td>طبیعی است؛ تصویر جایگزین را در تنظیمات برند انتخاب کنید</td></tr>
+    <tr><td>فرم ارسال می‌شود ولی ایمیل نمی‌رسد</td><td>ارسال ایمیل هاست غیرفعال است</td><td>افزونهٔ SMTP نصب کنید و ایمیل اعلان را تنظیم کنید</td></tr>
+    <tr><td>خطای «فرمت فایل مجاز نیست»</td><td>پسوند فایل پشتیبانی نمی‌شود</td><td>فقط jpg/png/webp/gif/pdf بفرستید</td></tr>
+    <tr><td>صفحهٔ ۴۰۴ برای نمونه‌کارها</td><td>پیوندهای یکتا به‌روز نشده</td><td><strong>تنظیمات → پیوندهای یکتا</strong> را یک‌بار ذخیره کنید</td></tr>
+    <tr><td>دکمه‌های تنظیمات ذخیره نمی‌شود</td><td>دسترسی کافی نیست</td><td>با کاربر Administrator وارد شوید</td></tr>
+  </tbody>
+</table>
+<p>برای بازگردانی: قبل از هر تغییر بزرگ از دیتابیس و پوشهٔ <code>wp-content</code> پشتیبان بگیرید.</p>
+
+<h2 id="structure">۱۳. ساختار بسته</h2>
+<pre><code>hanane-portfolio-manager/
+  hanane-portfolio-manager.php
+  includes/  (post-types, meta, settings, orders, rest, seo, setup, helpers)
+  assets/    (admin.css, admin.js)
+  uninstall.php, readme.txt
+
+hanane-creative-studio/
+  style.css, functions.php, header.php, footer.php, front-page.php
+  inc/       (settings, template-tags)
+  template-parts/ (hero-studio, portfolio, services, about, videos, order-form)
+  single-/archive-/taxonomy- templates, index, page, search, 404, searchform
+  assets/css, assets/js, assets/fonts, assets/vendor/three.module.min.js
+  screenshot.png, readme.txt</code></pre>
+
+<h2 id="checklist">۱۴. چک‌لیست تحویل</h2>
+<ul>
+  <li>افزونه نصب و فعال شده است.</li>
+  <li>قالب نصب و فعال شده است.</li>
+  <li>راه‌اندازی اولیه اجرا شده و برگهٔ خانه به‌عنوان صفحهٔ نخست تنظیم است.</li>
+  <li>لوگو، فاوآیکون و تصویر جایگزین استودیو انتخاب شده‌اند.</li>
+  <li>متن‌های همهٔ بخش‌ها بازبینی شده‌اند.</li>
+  <li>حداقل ۳ نمونه‌کار با تصویر شاخص و تیک نمایش سه‌بعدی منتشر شده است.</li>
+  <li>حداقل یک ویدیو اضافه شده است.</li>
+  <li>فرم سفارش آزمایشی ارسال شده و در «درخواست‌های سفارش» دیده می‌شود.</li>
+  <li>ایمیل اعلان تنظیم و آزمایش شده است.</li>
+  <li>سئو (توضیح پیش‌فرض و عنوان شغلی) پر شده است.</li>
+  <li>سایت در موبایل بررسی شده است (حالت جایگزین استودیو).</li>
+</ul>
+
+<footer>
+  <p class="badge">Hanane Creative Studio · نسخهٔ ۱٫۰٫۰</p>
+  <p>این راهنما همراه بستهٔ نصب ارائه می‌شود. برای پشتیبانی، نسخهٔ وردپرس و PHP و متن خطای دقیق را ارسال کنید.</p>
+</footer>
+
+</div>
+</body>
+</html>

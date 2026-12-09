@@ -23,6 +23,16 @@ class HPM_SEO {
 	}
 
 	/**
+	 * Title separator used when WordPress renders the document title.
+	 *
+	 * @param string $sep Default separator.
+	 * @return string
+	 */
+	public function title_separator( $sep ) {
+		return '—';
+	}
+
+	/**
 	 * Should this plugin print SEO tags?
 	 *
 	 * @return bool
@@ -41,7 +51,6 @@ class HPM_SEO {
 
 		$title       = wp_get_document_title();
 		$description = $this->description();
-		$image       = $this->image_url();
 		$canonical   = $this->canonical();
 
 		if ( '' !== $description ) {
@@ -89,7 +98,23 @@ class HPM_SEO {
 		if ( is_singular( 'hpm_video' ) ) {
 			return wp_trim_words( wp_strip_all_tags( get_the_excerpt() ), 30 );
 		}
-		return wp_strip_all_tags( (string) hpm_get_setting( 'seo_description', '' ) );
+		$description = (string) hpm_get_setting( 'seo_description', '' );
+		if ( '' === $description ) {
+			$description = (string) hpm_get_setting( 'brand_tagline', '' );
+		}
+		return wp_strip_all_tags( $description );
+	}
+
+	/**
+	 * Canonical URL for views worth indexing.
+	 *
+	 * @return string
+	 */
+	private function canonical() {
+		if ( is_front_page() || is_singular() || is_post_type_archive( 'hpm_project' ) || is_post_type_archive( 'hpm_video' ) || is_tax( 'hpm_category' ) ) {
+			return $this->current_url();
+		}
+		return '';
 	}
 
 	/**
@@ -163,6 +188,15 @@ class HPM_SEO {
 			'provider'    => array( '@id' => $home . '#person' ),
 			'areaServed'  => (string) hpm_get_setting( 'seo_region', 'ایران' ),
 		);
+
+		$locality = (string) hpm_get_setting( 'seo_locality', '' );
+		if ( '' !== $locality ) {
+			$service['address'] = array(
+				'@type'           => 'PostalAddress',
+				'addressLocality' => $locality,
+				'addressRegion'   => (string) hpm_get_setting( 'seo_region', '' ),
+			);
+		}
 
 		$website = array(
 			'@type'      => 'WebSite',

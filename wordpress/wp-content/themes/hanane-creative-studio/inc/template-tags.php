@@ -10,15 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Studio enabled on this view?
- *
- * @return bool
- */
-function hanane_show_studio() {
-	return is_front_page() && (bool) hanane_setting( 'studio_show', 1 );
-}
-
-/**
  * Site logo or the designer name.
  *
  * @return string
