@@ -68,6 +68,16 @@ $hanane_phone = (string) hanane_setting( 'contact_phone', '' );
 	</div>
 </footer>
 
+<div class="video-theater" data-theater hidden>
+	<div class="video-theater__bar">
+		<p class="video-theater__title" data-video-title-out></p>
+		<button type="button" class="btn btn--ghost btn--sm" data-video-close aria-label="<?php esc_attr_e( 'بستن', 'hanane-creative' ); ?>">&times;</button>
+	</div>
+	<div class="video-theater__stage">
+		<div class="video-stage" data-video-stage></div>
+	</div>
+</div>
+
 <?php wp_footer(); ?>
 </body>
 </html>

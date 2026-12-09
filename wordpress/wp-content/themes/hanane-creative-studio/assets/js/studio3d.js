@@ -4,19 +4,24 @@ import * as THREE from '../vendor/three.module.min.js';
 const section = document.querySelector( '[data-studio]' );
 const stage = section ? section.querySelector( '.hero__stage' ) : null;
 const canvas = document.getElementById( 'studio-canvas' );
-const toolbar = document.querySelector( '.hero__toolbar' );
-const tip = document.querySelector( '[data-studio-tip]' );
-const anchorList = document.querySelector( '[data-studio-anchors]' );
+const toolbar = section ? section.querySelector( '.hero__toolbar' ) : null;
+const tip = section ? section.querySelector( '[data-studio-tip]' ) : null;
+const anchorList = section ? section.querySelector( '[data-studio-anchors]' ) : null;
 const config = window.hananeStudio || {};
+
+/**
+ * Keep the page usable when WebGL, motion preferences or the viewport
+ * make the 3D scene a bad idea.
+ */
+function useFallback() {
+	if ( ! section ) {
+		return;
+	}
+	section.classList.add( 'is-fallback', 'hero--no-webgl', 'is-ready' );
+}
 
 if ( section && stage && canvas ) {
 	boot();
-}
-
-function useFallback() {
-	if ( section ) {
-		section.classList.add( 'is-fallback' );
-	}
 }
 
 function boot() {
@@ -24,15 +29,24 @@ function boot() {
 		return useFallback();
 	}
 
-	const small = window.matchMedia( '(max-width: 820px)' ).matches;
+	/* Mobile gets the poster gradient instead of a heavy scene. */
+	if ( window.matchMedia( '(max-width: 640px)' ).matches ) {
+		return useFallback();
+	}
+
+	const small = window.matchMedia( '(max-width: 1024px)' ).matches;
 
 	let renderer;
 	try {
-		renderer = new THREE.WebGLRenderer( { canvas, antialias: ! small, powerPreference: 'high-performance' } );
+		renderer = new THREE.WebGLRenderer( {
+			canvas,
+			antialias: ! small,
+			powerPreference: 'high-performance'
+		} );
 	} catch ( error ) {
 		return useFallback();
 	}
-	if ( ! renderer.getContext() ) {
+	if ( ! renderer || ! renderer.getContext() ) {
 		return useFallback();
 	}
 
@@ -42,6 +56,7 @@ function boot() {
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
 	renderer.toneMappingExposure = 1.06;
 
+	/* ---------- scene ---------- */
 	const scene = new THREE.Scene();
 	scene.background = new THREE.Color( 0x171512 );
 	scene.fog = new THREE.Fog( 0x1B1915, 30, 76 );
@@ -91,7 +106,9 @@ function boot() {
 		scene.add( slat );
 	}
 
+	/* ---------- facade + doors ---------- */
 	const facadeZ = 11;
+
 	const glassLeft = new THREE.Mesh( new THREE.BoxGeometry( 4.6, 4.4, 0.1 ), glassMat );
 	glassLeft.position.set( -3.2, 2.2, facadeZ );
 	scene.add( glassLeft );
@@ -113,19 +130,21 @@ function boot() {
 	doorPivotLeft.position.set( -1.55, 0, facadeZ );
 	const doorPivotRight = new THREE.Group();
 	doorPivotRight.position.set( 1.55, 0, facadeZ );
+	scene.add( doorPivotLeft, doorPivotRight );
 
 	function doorPanel( pivot, direction ) {
 		const panel = new THREE.Mesh( new THREE.BoxGeometry( 1.5, 3.5, 0.06 ), glassMat );
 		panel.position.set( direction * 0.78, 1.8, 0 );
 		pivot.add( panel );
+
 		const handle = new THREE.Mesh( new THREE.CylinderGeometry( 0.03, 0.03, 0.9, 12 ), goldMat );
 		handle.position.set( direction * 1.35, 1.7, 0.08 );
 		pivot.add( handle );
-		scene.add( pivot );
 	}
 	doorPanel( doorPivotLeft, 1 );
 	doorPanel( doorPivotRight, -1 );
 
+	/* ---------- studio back ---------- */
 	const backWall = new THREE.Mesh( new THREE.BoxGeometry( 13, 5.6, 0.4 ), wallMat );
 	backWall.position.set( 0, 2.8, -23 );
 	scene.add( backWall );
@@ -147,6 +166,7 @@ function boot() {
 	deskTop.position.set( 0, 1.08, -21.6 );
 	scene.add( deskTop );
 
+	/* ---------- light ---------- */
 	scene.add( new THREE.HemisphereLight( 0xFFF3DE, 0x2A251E, 0.85 ) );
 
 	const sun = new THREE.DirectionalLight( 0xFFE2BC, 1.35 );
@@ -168,6 +188,7 @@ function boot() {
 	doorGlow.position.set( 0, 3.2, 9 );
 	scene.add( doorGlow );
 
+	/* ---------- project boards ---------- */
 	const boards = [];
 	const loader = new THREE.TextureLoader();
 	loader.crossOrigin = 'anonymous';
@@ -204,50 +225,52 @@ function boot() {
 		group.add( rail );
 
 		group.position.set( side === 'left' ? -6.0 : 6.0, 2.4, 5 - index * 4.8 );
-		group.rotation.y = side === 'left' ? Math.PI / 2 : -Math.PI / 2;
+		group.rotation.y = side === 'left' ? Math.PI / 2 : - Math.PI / 2;
 		group.userData.project = project;
 		scene.add( group );
 		boards.push( group );
 	}
 
-	function fillBoards( payload ) {
-		if ( ! payload ) {
+	function openProject( project ) {
+		document.dispatchEvent( new CustomEvent( 'hanane:project', { detail: project } ) );
+	}
+
+	function buildAnchors() {
+		if ( ! anchorList || anchorList.children.length ) {
 			return;
 		}
+		boards.forEach( function ( group ) {
+			const project = group.userData.project;
+			const item = document.createElement( 'li' );
+			const button = document.createElement( 'button' );
+			button.type = 'button';
+			button.textContent = project.title || '';
+			button.addEventListener( 'click', function () {
+				openProject( project );
+			} );
+			item.appendChild( button );
+			anchorList.appendChild( item );
+		} );
+	}
+
+	function fillBoards( payload ) {
 		( payload.left || [] ).slice( 0, 3 ).forEach( function ( project, index ) {
 			makeBoard( project, 'left', index );
 		} );
 		( payload.right || [] ).slice( 0, 3 ).forEach( function ( project, index ) {
 			makeBoard( project, 'right', index );
 		} );
-		if ( anchorList ) {
-			boards.forEach( function ( group ) {
-				const project = group.userData.project;
-				const item = document.createElement( 'li' );
-				const button = document.createElement( 'button' );
-				button.type = 'button';
-				button.textContent = project.title;
-				button.addEventListener( 'click', function () {
-					document.dispatchEvent( new CustomEvent( 'hanane:project', { detail: project } ) );
-				} );
-				item.appendChild( button );
-				anchorList.appendChild( item );
-			} );
-		}
+		buildAnchors();
 	}
 
 	fetch( config.api || '/wp-json/hanane/v1/studio', { credentials: 'same-origin' } )
 		.then( function ( response ) {
+			if ( ! response.ok ) {
+				throw new Error( 'studio feed unavailable' );
+			}
 			return response.json();
 		} )
-		.then( function ( data ) {
-			( data.left || [] ).forEach( function ( project, index ) {
-				makeBoard( project, 'left', index );
-			} );
-			( data.right || [] ).forEach( function ( project, index ) {
-				makeBoard( project, 'right', index );
-			} );
-		} )
+		.then( fillBoards )
 		.catch( function () {
 			/* keep the empty studio */
 		} );
@@ -264,19 +287,20 @@ function boot() {
 	];
 
 	const lookTarget = new THREE.Vector3( 0, 2.4, 4 );
-	const nextPos = new THREE.Vector3();
+	const tmpPos = new THREE.Vector3();
 	const tmpLook = new THREE.Vector3();
 
 	function samplePath( p ) {
 		let i = 0;
 		while ( i < path.length - 2 && p > path[ i + 1 ].at ) {
-			i++;
+			i ++;
 		}
 		const a = path[ i ];
 		const b = path[ i + 1 ];
 		const span = Math.max( 0.0001, b.at - a.at );
 		const t = Math.min( 1, Math.max( 0, ( p - a.at ) / span ) );
 		const e = t * t * ( 3 - 2 * t );
+
 		tmpPos.set(
 			a.pos[ 0 ] + ( b.pos[ 0 ] - a.pos[ 0 ] ) * e,
 			a.pos[ 1 ] + ( b.pos[ 1 ] - a.pos[ 1 ] ) * e,
@@ -292,14 +316,20 @@ function boot() {
 	/* ---------- state ---------- */
 	let mode = 'entrance';
 	let progress = 0;
-	let arrived = false;
+	let revealed = false;
+	let visible = true;
 	let dragging = false;
 	let dragMoved = 0;
 	let lastX = 0;
 	let lastY = 0;
 	let pinchStart = 0;
-	let orbit = { theta: 0, phi: 0.08, radius: 9, target: new THREE.Vector3( 0, 2, -6 ) };
-	let visible = true;
+
+	const orbit = {
+		theta: 0,
+		phi: 0.08,
+		radius: 9,
+		target: new THREE.Vector3( 0, 2, -6 )
+	};
 
 	camera.position.set( 0.4, 3.4, 34 );
 	camera.lookAt( lookTarget );
@@ -316,9 +346,36 @@ function boot() {
 
 	function scrollProgress() {
 		const total = Math.max( 1, section.offsetHeight - window.innerHeight );
-		const passed = Math.min( total, Math.max( 0, -section.getBoundingClientRect().top ) );
+		const passed = Math.min( total, Math.max( 0, - section.getBoundingClientRect().top ) );
 		return passed / total;
 	}
+
+	/**
+	 * Show the studio toolbar once the visitor has walked all the way in.
+	 * Driven by the scroll position itself, not the eased render value, so it
+	 * still works when the render loop is throttled.
+	 *
+	 * @param {number} target 0..1 scroll progress.
+	 */
+	function updateReveal( target ) {
+		if ( target > 0.985 && ! revealed ) {
+			revealed = true;
+			section.classList.add( 'is-arrived' );
+			if ( toolbar ) {
+				toolbar.removeAttribute( 'hidden' );
+			}
+		} else if ( target < 0.9 && revealed ) {
+			revealed = false;
+			section.classList.remove( 'is-arrived' );
+			if ( toolbar ) {
+				toolbar.setAttribute( 'hidden', '' );
+			}
+		}
+	}
+
+	window.addEventListener( 'scroll', function () {
+		updateReveal( scrollProgress() );
+	}, { passive: true } );
 
 	function enterExplore() {
 		mode = 'explore';
@@ -327,14 +384,14 @@ function boot() {
 		if ( toolbar ) {
 			toolbar.removeAttribute( 'hidden' );
 		}
-		if ( tip ) {
-			tip.removeAttribute( 'hidden' );
-		}
-		orbit.target.set( 0, 2, -4 );
+		orbit.target.set( 0, 2, - 4 );
 		orbit.radius = 9;
 		orbit.theta = 0;
 		orbit.phi = 0.08;
-		window.scrollTo( { top: section.offsetTop + section.offsetHeight - window.innerHeight, behavior: 'smooth' } );
+		window.scrollTo( {
+			top: section.offsetTop + section.offsetHeight - window.innerHeight,
+			behavior: 'smooth'
+		} );
 	}
 
 	function exitExplore() {
@@ -348,7 +405,7 @@ function boot() {
 		orbit.radius = 9;
 		orbit.theta = 0;
 		orbit.phi = 0.08;
-		orbit.target.set( 0, 2, -6 );
+		orbit.target.set( 0, 2, - 6 );
 	}
 
 	canvas.addEventListener( 'pointerdown', function ( event ) {
@@ -374,7 +431,7 @@ function boot() {
 		lastY = event.clientY;
 		dragMoved += Math.abs( dx ) + Math.abs( dy );
 		orbit.theta -= dx * 0.005;
-		orbit.phi = Math.max( -0.25, Math.min( 0.55, orbit.phi + dy * 0.004 ) );
+		orbit.phi = Math.max( - 0.25, Math.min( 0.55, orbit.phi + dy * 0.004 ) );
 	} );
 
 	canvas.addEventListener( 'pointerup', function ( event ) {
@@ -424,6 +481,7 @@ function boot() {
 		pointer.x = ( ( x - rect.left ) / rect.width ) * 2 - 1;
 		pointer.y = - ( ( y - rect.top ) / rect.height ) * 2 + 1;
 		raycaster.setFromCamera( pointer, camera );
+
 		const hits = raycaster.intersectObjects( boards, true );
 		if ( ! hits.length ) {
 			return;
@@ -433,26 +491,15 @@ function boot() {
 			node = node.parent;
 		}
 		if ( node && node.userData.project ) {
-			document.dispatchEvent( new CustomEvent( 'hanane:project', { detail: node.userData.project } ) );
+			openProject( node.userData.project );
 		}
 	}
-
-	let mode = 'entrance';
-	let dragging = false;
-	let progress = 0;
-	const tmpPos = new THREE.Vector3();
-	const tmpLook = new THREE.Vector3();
 
 	document.querySelectorAll( '[data-studio-explore]' ).forEach( function ( button ) {
 		button.addEventListener( 'click', enterExplore );
 	} );
 	document.querySelectorAll( '[data-studio-reset]' ).forEach( function ( button ) {
-		button.addEventListener( 'click', function () {
-			orbit.radius = 9;
-			orbit.theta = 0;
-			orbit.phi = 0.08;
-			orbit.target.set( 0, 2, -6 );
-		} );
+		button.addEventListener( 'click', resetView );
 	} );
 	document.querySelectorAll( '[data-studio-back]' ).forEach( function ( button ) {
 		button.addEventListener( 'click', exitExplore );
@@ -468,8 +515,6 @@ function boot() {
 		} ).observe( stage );
 	}
 
-	let revealed = false;
-
 	function tick() {
 		requestAnimationFrame( tick );
 		if ( ! visible ) {
@@ -479,21 +524,9 @@ function boot() {
 		if ( 'entrance' === mode ) {
 			const target = scrollProgress();
 			progress += ( target - progress ) * 0.14;
-			if ( progress > 0.985 && ! revealed ) {
-				revealed = true;
-				section.classList.add( 'is-arrived' );
-				if ( toolbar ) {
-					toolbar.removeAttribute( 'hidden' );
-				}
-			}
-			if ( progress < 0.9 && revealed ) {
-				revealed = false;
-				section.classList.remove( 'is-arrived' );
-				if ( toolbar ) {
-					toolbar.setAttribute( 'hidden', '' );
-				}
-			}
-			samplePath( progress, tmpPos, tmpLook );
+			updateReveal( target );
+
+			samplePath( progress );
 			camera.position.lerp( tmpPos, 0.18 );
 			lookTarget.lerp( tmpLook, 0.18 );
 			camera.lookAt( lookTarget );
@@ -514,5 +547,7 @@ function boot() {
 		renderer.render( scene, camera );
 	}
 
+	section.classList.add( 'is-ready' );
+	updateReveal( scrollProgress() );
 	tick();
 }

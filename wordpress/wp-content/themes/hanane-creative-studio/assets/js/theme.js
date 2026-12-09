@@ -54,7 +54,7 @@
 			},
 			{ threshold: 0.1, rootMargin: '0px 0px -8% 0px' }
 		);
-		Array.prototype.forEach.call( items, function ( item ) {
+		Array.prototype.forEach.call( revealItems, function ( item ) {
 			item.classList.add( 'reveal' );
 			revealObserver.observe( item );
 		} );
@@ -127,10 +127,10 @@
 			return overlay;
 		}
 		overlay = document.createElement( 'div' );
-		overlay.className = 'theater project-modal';
+		overlay.className = 'video-theater project-modal';
 		overlay.setAttribute( 'hidden', '' );
 		overlay.innerHTML =
-			'<div class="theater__bar"><p class="video-theater__title" data-modal-title></p><button type="button" class="btn btn--ghost btn--sm" data-modal-close>&times;</button></div>' +
+			'<div class="video-theater__bar"><p class="video-theater__title" data-modal-title></p><button type="button" class="btn btn--ghost btn--sm" data-modal-close>&times;</button></div>' +
 			'<div class="project-modal__body"><div class="project-modal__media" data-modal-media></div><div class="project-modal__text"><p class="card__cat" data-modal-cat></p><h2 class="single__title" data-modal-heading></h2><p class="single__summary" data-modal-summary></p><a class="btn btn--gold" data-modal-link href="#">' +
 			'مشاهدهٔ کامل پروژه</a></div></div>';
 		document.body.appendChild( overlay );
