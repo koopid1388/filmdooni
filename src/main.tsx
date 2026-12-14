@@ -5,6 +5,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/header.css';
 import './styles/journey.css';
+import './styles/hall.css';
 import './styles/portfolio.css';
 import './styles/sections.css';
 

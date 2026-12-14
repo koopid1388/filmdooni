@@ -3,14 +3,16 @@
 ------------------------------------------------------------------ */
 
 .site-header {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0 0 auto 0;
   z-index: 60;
   padding-block: 0.75rem;
   transition:
     background 0.35s ease,
     box-shadow 0.35s ease,
-    padding 0.35s ease;
+    padding 0.35s ease,
+    opacity 0.5s var(--ease-soft),
+    transform 0.5s var(--ease-soft);
 }
 
 .site-header.is-scrolled {
