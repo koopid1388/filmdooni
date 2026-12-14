@@ -213,6 +213,15 @@ export const industriesNote = {
 /** Curated picks shown as the editorial "featured" row above the full gallery. */
 export const featuredIds = ['story-02', 'banner-01', 'card-01'];
 
+export type VideoItem = {
+  title: string;
+  caption: string;
+  tint: 'peach' | 'mint' | 'lavender';
+  /** Optional: put a file in /public and set its path to show it on the hall screen. */
+  src?: string;
+  poster?: string;
+};
+
 export const videoSection = {
   eyebrow: 'ویدیو',
   eyebrowEn: 'MOTION',
@@ -225,7 +234,7 @@ export const videoSection = {
     { title: 'ویدیوی تبلیغاتی محصول', caption: 'تدوین و زیرنویس', tint: 'peach' as const },
     { title: 'ویدیوی معرفی خدمت', caption: 'ریتم کوتاه برای استوری', tint: 'mint' as const },
     { title: 'ویدیوی مناسبتی', caption: 'کمپین شبکه‌های اجتماعی', tint: 'lavender' as const },
-  ],
+  ] as VideoItem[],
   cta: 'درخواست نمونه‌ی ویدیویی',
 };
 

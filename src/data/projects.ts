@@ -1,5 +1,7 @@
 // Generated from Hananeh Pourbehzad's original portfolio.
 // Each entry keeps the source title, caption, details and artwork.
+// Add, remove or reorder entries here: the gallery, the hero and the
+// entrance hallway all read from this list.
 export type ProjectSlide = { src: string; w: number; h: number };
 
 export type ProjectDetail = [string, string];

@@ -3,8 +3,8 @@ import Contact from './components/Contact';
 import ContactOrb from './components/ContactOrb';
 import Footer from './components/Footer';
 import Header from './components/Header';
-import Hero from './components/Hero';
 import Industries from './components/Industries';
+import LaptopJourney from './components/LaptopJourney';
 import Portfolio from './components/Portfolio';
 import Services from './components/Services';
 import Timeline from './components/Timeline';
@@ -27,7 +27,7 @@ export default function App() {
       <Header active={activeSection} />
 
       <main>
-        <Hero />
+        <LaptopJourney />
         <About />
         <Services />
         <Portfolio />

@@ -4,7 +4,7 @@ import App from './App';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/header.css';
-import './styles/hero.css';
+import './styles/journey.css';
 import './styles/portfolio.css';
 import './styles/sections.css';
 
