@@ -1,0 +1,282 @@
+/* ------------------------------------------------------------------
+   Gallery hallway — a barrel-vaulted corridor with framed work hung
+   flat on both walls, brass picture lights and a screen at the end.
+   Depth is real: every element sits at its own z and the whole
+   corridor travels with --cam (true perspective, offset by 1150px).
+------------------------------------------------------------------ */
+
+.hall {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  background: #ece2d1;
+  opacity: var(--hall);
+  pointer-events: none;
+}
+
+.hall__air {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 58% 46% at 50% 46%, #fffaef 0%, rgba(252, 244, 231, 0.72) 38%, rgba(232, 219, 197, 0.95) 100%),
+    #ece2d1;
+}
+
+.hall__scene {
+  position: absolute;
+  inset: 0;
+  perspective: 1150px;
+  perspective-origin: 50% 47%;
+  transform-style: preserve-3d;
+}
+
+.hall__world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 47%;
+  transform: scale3d(var(--hw, 1), var(--hw, 1), 1);
+}
+
+/* every object: centred, then placed at its own depth */
+.hall__obj {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%)
+    translate3d(var(--x, 0px), var(--y, 0px), calc(var(--z, 0px) + var(--cam) + 1150px))
+    rotateY(var(--ry, 0deg));
+  backface-visibility: hidden;
+}
+
+/* ---------- walls ---------- */
+.hall__bay {
+  width: 1240px;
+  height: 1100px;
+  background:
+    linear-gradient(180deg, #f8f1e5 0%, #f2e8d8 46%, #e9dcc6 100%);
+  box-shadow:
+    inset 0 0 120px rgba(150, 122, 86, 0.1),
+    inset 0 -160px 120px -120px rgba(255, 236, 198, 0.85);
+}
+
+.hall__bay::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(255, 238, 202, 0), rgba(255, 232, 186, 0.85));
+}
+
+/* ---------- floor ---------- */
+.hall__floor {
+  width: 900px;
+  height: 1240px;
+  transform: translate(-50%, -50%)
+    translate3d(var(--x, 0px), 300px, calc(var(--z, 0px) + var(--cam) + 1150px)) rotateX(90deg);
+  background:
+    repeating-linear-gradient(to right, rgba(132, 108, 74, 0.13) 0 1px, transparent 1px 300px),
+    repeating-linear-gradient(to bottom, rgba(132, 108, 74, 0.13) 0 1px, transparent 1px 300px),
+    linear-gradient(180deg, #e9ddc8 0%, #dfcfb4 62%, #d6c4a7 100%);
+}
+
+/* ---------- arches ---------- */
+.hall__rib {
+  width: 1180px;
+  height: 1120px;
+  box-sizing: border-box;
+  border: 130px solid #f3ebde;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 46% 46% 0 0;
+  background: transparent;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.55),
+    0 0 60px rgba(255, 228, 174, 0.16);
+}
+
+/* ---------- wall sconces ---------- */
+.hall__sconce {
+  width: 20px;
+  height: 104px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #2f2a24, #17140f);
+  box-shadow:
+    0 0 26px 6px rgba(255, 206, 130, 0.5),
+    0 0 70px 18px rgba(255, 206, 130, 0.18);
+}
+
+.hall__sconce::after {
+  content: '';
+  position: absolute;
+  inset: 12px 5px auto 5px;
+  height: 54px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(255, 231, 176, 0.95), rgba(255, 213, 140, 0.5));
+}
+
+/* ---------- framed work ---------- */
+.hall__frame {
+  width: 380px;
+  height: var(--h, 470px);
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 2px;
+  background: linear-gradient(158deg, #3b332b, #211c18);
+  box-shadow:
+    0 26px 50px -22px rgba(60, 44, 26, 0.75),
+    inset 0 0 0 1px rgba(255, 235, 200, 0.16);
+}
+
+.hall__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  background: #f7f0e3;
+  box-shadow: inset 0 0 14px rgba(120, 96, 62, 0.14);
+}
+
+.hall__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hall__lamp {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 132px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: linear-gradient(180deg, #d8b87c, #8d7042);
+  box-shadow: 0 0 18px rgba(255, 214, 138, 0.75);
+}
+
+.hall__lamp::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 330px;
+  height: 250px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255, 228, 172, 0.55), rgba(255, 228, 172, 0) 72%);
+  clip-path: polygon(41% 0, 59% 0, 100% 100%, 0 100%);
+}
+
+.hall__plate {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  max-width: 330px;
+  padding: 3px 10px;
+  transform: translateX(-50%);
+  overflow: hidden;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f6ecd9, #e5d6bd);
+  box-shadow: 0 3px 8px rgba(60, 44, 26, 0.3);
+  color: #6a5f4d;
+  font-size: 9px;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- end wall + screen ---------- */
+.hall__back {
+  width: 900px;
+  height: 1500px;
+  background: linear-gradient(180deg, #f7efe2 0%, #eee1cc 62%, #e4d5bc 100%);
+  box-shadow: inset 0 0 140px rgba(150, 122, 86, 0.16);
+}
+
+.hall__screen {
+  width: 820px;
+  height: 460px;
+  box-sizing: border-box;
+  padding: 12px;
+  background: linear-gradient(158deg, #3b332b, #1d1915);
+  box-shadow:
+    0 40px 90px -34px rgba(60, 44, 26, 0.8),
+    inset 0 0 0 1px rgba(255, 235, 200, 0.18);
+}
+
+.hall__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hall__placeholder {
+  position: absolute;
+  inset: 12px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 8%;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 70% 70% at 22% 12%, rgba(255, 246, 226, 0.9), transparent 62%),
+    radial-gradient(ellipse 80% 80% at 82% 92%, rgba(238, 216, 178, 0.95), transparent 66%),
+    linear-gradient(150deg, #e9d8bc, #d8c3a2 55%, #c8b18c);
+  color: #4a3f31;
+}
+
+.hall__tag {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: rgba(74, 63, 49, 0.7);
+}
+
+.hall__title {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.hall__play {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: rgba(255, 252, 245, 0.9);
+  color: #3d3428;
+  box-shadow: 0 20px 34px -20px rgba(60, 44, 26, 0.8);
+}
+
+.hall__play svg {
+  width: 40%;
+  height: 40%;
+}
+
+.hall__note {
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(74, 63, 49, 0.72);
+}
+
+/* ---------- light + depth overlays ---------- */
+.hall__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 34% 30% at 50% 46%, rgba(255, 236, 194, 0.5), transparent 72%);
+  pointer-events: none;
+}
+
+.hall__vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 190px 30px rgba(70, 52, 30, 0.22);
+  background: radial-gradient(ellipse at 50% 50%, transparent 54%, rgba(70, 52, 30, 0.08) 100%);
+  pointer-events: none;
+}
